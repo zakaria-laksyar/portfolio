@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('./assets/dm-sans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'DM Sans', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --color-page: #10120f;
+  --color-panel: #171b15;
+  --color-edge: #30392b;
+  --color-copy: #f1f4eb;
+  --color-muted: #aeb8a8;
+  --color-accent: #d1f768;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    @apply scroll-smooth bg-page text-copy antialiased motion-reduce:scroll-auto;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+
+  ::selection {
+    @apply bg-accent text-page;
+  }
+}
+
+@utility site-width {
+  width: min(100% - 2 * clamp(1.25rem, 5vw, 5rem), 76rem);
+  margin-inline: auto;
+}
+
+@utility section-title {
+  font-size: clamp(2.35rem, 5vw, 4.35rem);
+  line-height: 1;
+  font-weight: 760;
+  letter-spacing: -.065em;
+}
+
+@utility eyebrow {
+  @apply font-mono text-xs font-medium tracking-[.12em] uppercase;
+}
+
+@utility action {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-transparent px-4 py-2 text-sm leading-tight font-bold transition-colors motion-reduce:transition-none;
+}
+
+@utility primary-action {
+  @apply action bg-accent text-page hover:bg-[#e1ffa0];
+}
+
+@utility secondary-action {
+  @apply action border-edge bg-panel text-copy hover:border-muted hover:bg-white/8;
+}
+
+@utility project-pattern {
+  background-image: linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 25px 25px;
+}
