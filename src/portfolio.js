@@ -8,7 +8,7 @@ export const profile = {
   email: 'ZakariaLaksyar@outlook.com',
   github,
   linkedin: 'https://www.linkedin.com/in/zakaria-laksyar/',
-  introduction: 'I’m a software engineering student at 1337. I build Java and Spring Boot APIs, real-time web apps, and systems in C and C++.',
+  introduction: 'I build backend APIs with Java and Spring Boot, real-time web apps with React, and systems in C and C++.',
   education: {
     school: '1337 Coding School',
     program: 'Software Engineering · 42 Network',

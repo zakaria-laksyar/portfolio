@@ -11,14 +11,13 @@
 @theme {
   --font-sans: 'DM Sans', Arial, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  --color-page: #fafbf7;
-  --color-panel: #ffffff;
-  --color-edge: #dce1d5;
-  --color-copy: #181d17;
-  --color-muted: #536052;
-  --color-forest: #3f582f;
-  --color-accent: #d1f768;
-  --color-night: #172016;
+  --color-page: #fff;
+  --color-paper: #f5f6f9;
+  --color-copy: #15161b;
+  --color-muted: #505765;
+  --color-edge: #dfe3ec;
+  --color-blue: #2045d5;
+  --color-tint: #edf1ff;
 }
 
 @layer base {
@@ -32,51 +31,51 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-forest;
+    @apply outline-2 outline-offset-4 outline-blue;
   }
 
   ::selection {
-    @apply bg-accent text-copy;
+    @apply bg-blue text-white;
   }
 }
 
 @utility site-width {
-  width: min(100% - 2 * clamp(1.15rem, 5vw, 5rem), 76rem);
+  width: min(100% - 2 * clamp(1.15rem, 5.2vw, 5rem), 74rem);
   margin-inline: auto;
 }
 
 @utility hero-title {
-  font-size: clamp(3.35rem, 6.1vw, 5.8rem);
-  font-weight: 760;
-  line-height: .96;
-  letter-spacing: -.072em;
+  font-size: clamp(4rem, 8.8vw, 8rem);
+  font-weight: 820;
+  line-height: .88;
+  letter-spacing: -.083em;
 }
 
 @utility section-title {
-  font-size: clamp(2.2rem, 4vw, 3.55rem);
+  font-size: clamp(2.55rem, 5vw, 4.5rem);
   line-height: .98;
-  font-weight: 760;
-  letter-spacing: -.065em;
+  font-weight: 790;
+  letter-spacing: -.07em;
 }
 
 @utility eyebrow {
-  @apply font-mono text-[.8125rem] font-medium tracking-[.11em] uppercase;
+  @apply font-mono text-[.8125rem] font-medium tracking-[.095em] uppercase;
 }
 
 @utility action {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent px-4.5 py-2.5 text-sm leading-tight font-bold transition-colors motion-reduce:transition-none;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-transparent px-4.5 py-2.5 text-sm leading-tight font-bold transition-colors motion-reduce:transition-none;
 }
 
 @utility primary-action {
-  @apply action bg-night text-white hover:bg-[#35432c];
+  @apply action bg-blue text-white hover:bg-[#1839b6];
 }
 
 @utility secondary-action {
-  @apply action border-[#cbd4c4] bg-white/45 text-copy hover:border-[#859683] hover:bg-white;
+  @apply action border-edge bg-white text-copy hover:border-[#a0aede] hover:bg-tint;
 }
 
-@utility project-pattern {
+@utility technical-grid {
   background-image: linear-gradient(to right, currentColor 1px, transparent 1px),
     linear-gradient(to bottom, currentColor 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-size: 28px 28px;
 }
