@@ -11,14 +11,14 @@
 @theme {
   --font-sans: 'DM Sans', Arial, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  --color-page: #f6f7f2;
+  --color-page: #fafbf7;
   --color-panel: #ffffff;
   --color-edge: #dce1d5;
   --color-copy: #181d17;
   --color-muted: #536052;
   --color-forest: #3f582f;
   --color-accent: #d1f768;
-  --color-night: #151b13;
+  --color-night: #172016;
 }
 
 @layer base {
@@ -46,14 +46,14 @@
 }
 
 @utility hero-title {
-  font-size: clamp(3.75rem, 8vw, 7.25rem);
-  font-weight: 780;
-  line-height: .9;
-  letter-spacing: -.085em;
+  font-size: clamp(3.35rem, 6.1vw, 5.8rem);
+  font-weight: 760;
+  line-height: .96;
+  letter-spacing: -.072em;
 }
 
 @utility section-title {
-  font-size: clamp(2.4rem, 4.5vw, 4.15rem);
+  font-size: clamp(2.2rem, 4vw, 3.55rem);
   line-height: .98;
   font-weight: 760;
   letter-spacing: -.065em;
@@ -64,7 +64,7 @@
 }
 
 @utility action {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-4.5 py-2.5 text-sm leading-tight font-bold transition-colors motion-reduce:transition-none;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent px-4.5 py-2.5 text-sm leading-tight font-bold transition-colors motion-reduce:transition-none;
 }
 
 @utility primary-action {

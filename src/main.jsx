@@ -10,6 +10,17 @@ const fullName = `${profile.firstName} ${profile.lastName}`;
 const filters = ['All', ...new Set(projects.map(({ category }) => category))];
 const skillIcons = { Backend: Database, Frontend: Monitor, 'Systems & infrastructure': Layers3 };
 
+function projectFromUrl() {
+  const id = new URLSearchParams(window.location.search).get('project');
+  return projects.find((project) => project.id === id) ?? null;
+}
+
+function projectUrl(id) {
+  const url = new URL(window.location.href);
+  url.searchParams.set('project', id);
+  return url.href;
+}
+
 function Brand() {
   return (
     <a className="inline-flex w-fit items-center gap-2.5 text-sm font-bold tracking-tight hover:text-forest" href="#top" aria-label={`${fullName}, back to top`}>
@@ -30,43 +41,87 @@ function Tags({ technologies }) {
 }
 
 function ProjectCard({ project, onSelect }) {
-  const { featured, category, title, description, technologies, repository } = project;
+  const { featured, category, title, description, role, technologies, repository } = project;
 
   return (
-    <article className={`group overflow-hidden rounded-2xl border border-edge bg-panel transition-[border-color,box-shadow] hover:border-[#b5c3ad] hover:shadow-lg hover:shadow-[#1c2b14]/8 motion-reduce:transition-none ${featured ? 'grid sm:col-span-2 lg:grid-cols-[1.15fr_1fr]' : 'flex flex-col'}`}>
-      <ProjectPreview project={project} />
-      <div className={`flex flex-1 flex-col items-start gap-3 ${featured ? 'bg-[#edf2e6] p-5 sm:p-8 lg:p-10' : 'p-5 sm:p-6'}`}>
-        <p className="eyebrow text-forest">{featured ? 'Featured project · ' : ''}{category}</p>
-        <h3 className={`font-bold leading-[1.05] tracking-[-.045em] ${featured ? 'text-4xl sm:text-[3.35rem]' : 'text-[1.75rem]'}`}>{title}</h3>
+    <article className={`overflow-hidden rounded-xl border border-edge bg-panel transition-[border-color,box-shadow] hover:border-[#b5c3ad] hover:shadow-lg hover:shadow-[#1c2b14]/8 motion-reduce:transition-none ${featured ? 'grid sm:col-span-2 lg:grid-cols-[1fr_1.05fr]' : 'flex flex-col'}`}>
+      {!featured && <ProjectPreview project={project} />}
+      <div className={`flex flex-1 flex-col items-start gap-3 ${featured ? 'p-5 sm:p-8 lg:p-9' : 'p-5 sm:p-6'}`}>
+        <p className="eyebrow text-forest">{featured ? 'Featured case study · ' : ''}{category}</p>
+        <h3 className={`font-bold leading-[1.05] tracking-[-.045em] ${featured ? 'text-4xl sm:text-[3.1rem]' : 'text-[1.65rem]'}`}>{title}</h3>
         <p className="max-w-[44ch] leading-relaxed text-muted">{description}</p>
+        {role && <p className="max-w-[49ch] border-l-2 border-[#adc59f] pl-3 text-sm leading-relaxed font-semibold text-copy">{role}</p>}
         <Tags technologies={technologies} />
         <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-3">
-          <button
-            className={`cursor-pointer ${featured ? 'primary-action' : 'secondary-action'}`}
-            type="button"
-            aria-label={`View ${title} project`}
-            onClick={() => onSelect(project)}
+          <a
+            className={featured ? 'primary-action' : 'secondary-action'}
+            href={projectUrl(project.id)}
+            aria-haspopup="dialog"
+            aria-label={featured ? `Read case study for ${title}` : `Project details for ${title}`}
+            onClick={(event) => onSelect(event, project)}
           >
-            Project details
-          </button>
+            {featured ? 'Read case study' : 'Project details'}
+          </a>
           <a className="action text-forest hover:bg-black/5 hover:text-copy" href={repository} aria-label={`${title} source on GitHub`}>
             <CodeXml size={16} aria-hidden="true" />Source
           </a>
         </div>
       </div>
+      {featured && <ProjectPreview project={project} />}
     </article>
   );
 }
 
 function App() {
   const [filter, setFilter] = useState('All');
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(projectFromUrl);
   const dialogRef = useRef(null);
+  const projectTrigger = useRef(null);
+  const closingProject = useRef(false);
   const visibleProjects = filter === 'All' ? projects : projects.filter((project) => project.category === filter);
 
   useEffect(() => {
-    if (selectedProject) dialogRef.current.showModal();
+    const dialog = dialogRef.current;
+    if (selectedProject && !dialog.open) dialog.showModal();
+    if (!selectedProject && dialog.open) {
+      dialog.close();
+      projectTrigger.current?.focus({ preventScroll: true });
+    }
   }, [selectedProject]);
+
+  useEffect(() => {
+    function syncProject() {
+      closingProject.current = false;
+      setSelectedProject(projectFromUrl());
+    }
+
+    window.addEventListener('popstate', syncProject);
+    return () => window.removeEventListener('popstate', syncProject);
+  }, []);
+
+  function openProject(event, project) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    projectTrigger.current = event.currentTarget;
+    window.history.pushState({ portfolioProject: project.id }, '', event.currentTarget.href);
+    setSelectedProject(project);
+  }
+
+  function closeProject() {
+    if (window.history.state?.portfolioProject === selectedProject?.id) {
+      if (!closingProject.current) {
+        closingProject.current = true;
+        window.history.back();
+      }
+      return;
+    }
+
+    const url = new URL(window.location.href);
+    url.searchParams.delete('project');
+    window.history.replaceState(window.history.state, '', url.href);
+    setSelectedProject(null);
+  }
 
   const projectPoints = selectedProject?.contributions ?? selectedProject?.features;
 
@@ -87,17 +142,14 @@ function App() {
       </header>
 
       <main id="main" tabIndex={-1} className="scroll-mt-20 focus:outline-none">
-        <div className="bg-[radial-gradient(ellipse_at_top_right,#e8efdf,transparent_62%)]">
-          <section className="site-width grid items-center gap-8 py-10 sm:py-14 md:grid-cols-[.94fr_1.06fr] lg:gap-14 lg:py-17" aria-labelledby="hero-heading">
+        <div className="bg-[radial-gradient(ellipse_at_top_right,#edf2e7,transparent_62%)]">
+          <section className="site-width grid items-center gap-8 py-10 sm:py-13 md:grid-cols-[1.2fr_.8fr] lg:gap-12 lg:py-15" aria-labelledby="hero-heading">
             <div>
               <p className="eyebrow inline-flex items-center gap-2.5 text-forest">
                 <span className="h-px w-7 bg-[#77945d]" aria-hidden="true" />{profile.role}
               </p>
-              <h1 id="hero-heading" className="hero-title mt-4">
-                <span className="block">{profile.firstName}</span>{' '}
-                <span className="block text-forest">{profile.lastName}</span>
-              </h1>
-              <p className="mt-5 max-w-[41ch] text-base leading-[1.65] text-muted lg:text-lg">{profile.introduction}</p>
+              <h1 id="hero-heading" className="hero-title mt-4">{fullName}</h1>
+              <p className="mt-5 max-w-[49ch] text-base leading-[1.65] text-muted lg:text-lg">{profile.introduction}</p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <a className="primary-action" href="#work">Explore projects</a>
                 <a className="secondary-action" href={profile.github}><CodeXml size={17} aria-hidden="true" />GitHub</a>
@@ -109,9 +161,9 @@ function App() {
                 <span className="inline-flex items-center gap-1.5 text-muted"><MapPin size={15} aria-hidden="true" />{profile.location}</span>
               </div>
             </div>
-            <figure className="relative overflow-hidden rounded-[1.35rem] border border-[#323c2c] bg-night shadow-2xl shadow-[#303c1b]/15 sm:rounded-[1.65rem]">
+            <figure className="relative overflow-hidden rounded-xl border border-[#323c2c] bg-night shadow-xl shadow-[#303c1b]/12">
               <img
-                className="aspect-[1.45] w-full object-cover"
+                className="aspect-[1.55] w-full object-cover"
                 src={terminalImage}
                 alt=""
                 width="1320"
@@ -122,18 +174,18 @@ function App() {
           </section>
         </div>
 
-        <section className="scroll-mt-20 border-t border-edge bg-[#f0f2e9] py-10 sm:scroll-mt-22 sm:py-14" id="work" aria-labelledby="work-title">
+        <section className="scroll-mt-20 border-t border-edge bg-[#f0f3ec] py-10 sm:scroll-mt-22 sm:py-13" id="work" aria-labelledby="work-title">
           <div className="site-width">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-7">
               <h2 id="work-title" className="section-title">Selected work<span className="text-forest">.</span></h2>
-              <div className="flex max-w-full flex-wrap gap-1 rounded-2xl border border-edge bg-white/60 p-1" role="group" aria-label="Filter projects">
+              <div className="flex max-w-full flex-wrap gap-1 rounded-lg border border-edge bg-white/75 p-1" role="group" aria-label="Filter projects">
                 {filters.map((option) => (
                   <button
                     key={option}
                     type="button"
                     aria-pressed={filter === option}
                     onClick={() => setFilter(option)}
-                    className="min-h-10 cursor-pointer rounded-full px-3 text-sm font-semibold text-muted transition-colors hover:bg-[#e5eddf] hover:text-copy aria-pressed:bg-night aria-pressed:text-white aria-pressed:hover:bg-night motion-reduce:transition-none"
+                    className="min-h-10 cursor-pointer rounded-md px-3 text-sm font-semibold text-muted transition-colors hover:bg-[#e5eddf] hover:text-copy aria-pressed:bg-night aria-pressed:text-white aria-pressed:hover:bg-night motion-reduce:transition-none"
                   >
                     {option}
                   </button>
@@ -142,7 +194,7 @@ function App() {
             </div>
             <p className="sr-only" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'} shown</p>
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-              {visibleProjects.map((project) => <ProjectCard key={project.id} project={project} onSelect={setSelectedProject} />)}
+              {visibleProjects.map((project) => <ProjectCard key={project.id} project={project} onSelect={openProject} />)}
             </div>
           </div>
         </section>
@@ -215,9 +267,12 @@ function App() {
         className="m-auto max-h-[calc(100%-2rem)] w-[min(calc(100%-2rem),39rem)] overflow-y-auto rounded-2xl border border-edge bg-panel text-copy shadow-2xl backdrop:bg-[#192016]/65 backdrop:backdrop-blur-sm"
         ref={dialogRef}
         aria-labelledby="project-dialog-title"
-        onClose={() => setSelectedProject(null)}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeProject();
+        }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) event.currentTarget.close();
+          if (event.target === event.currentTarget) closeProject();
         }}
       >
         <div className="relative p-5 sm:p-8">
@@ -225,19 +280,25 @@ function App() {
             className="absolute top-3 right-3 grid size-11 cursor-pointer place-items-center rounded-full border border-edge bg-page hover:bg-[#eaf0e4]"
             type="button"
             aria-label="Close project"
-            onClick={() => dialogRef.current.close()}
+            onClick={closeProject}
           >
             <X size={21} aria-hidden="true" />
           </button>
           {selectedProject && (
             <>
-              <p className="eyebrow mb-3 pr-12 text-forest">{selectedProject.category}</p>
+              <p className="eyebrow mb-3 pr-12 text-forest">{selectedProject.featured ? 'Case study · ' : ''}{selectedProject.category}</p>
               <h2 id="project-dialog-title" className="section-title mb-4">{selectedProject.title}<span className="text-forest">.</span></h2>
               <p className="leading-relaxed text-muted">{selectedProject.details}</p>
-              <h3 className="mt-5 mb-2 text-lg font-bold">{selectedProject.contributions ? 'My work' : 'Project features'}</h3>
+              <h3 className="mt-5 mb-2 text-lg font-bold">{selectedProject.contributions ? 'My contributions' : 'Project features'}</h3>
               <ul className="mb-5 list-disc space-y-2 ps-5 leading-relaxed text-muted marker:text-forest">
                 {projectPoints.map((point) => <li key={point}>{point}</li>)}
               </ul>
+              {selectedProject.architecture && (
+                <div className="mb-5 rounded-lg border border-edge bg-page p-4">
+                  <h3 className="mb-1 text-lg font-bold">Architecture</h3>
+                  <p className="leading-relaxed text-muted">{selectedProject.architecture}</p>
+                </div>
+              )}
               <Tags technologies={selectedProject.technologies} />
               <a className="primary-action mt-6" href={selectedProject.repository}><CodeXml size={18} aria-hidden="true" />View on GitHub</a>
             </>

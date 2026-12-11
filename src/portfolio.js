@@ -8,7 +8,7 @@ export const profile = {
   email: 'ZakariaLaksyar@outlook.com',
   github,
   linkedin: 'https://www.linkedin.com/in/zakaria-laksyar/',
-  introduction: 'Software engineering student at 1337. I build backend services, real-time web apps, and systems in C and C++.',
+  introduction: 'I’m a software engineering student at 1337. I build Java and Spring Boot APIs, real-time web apps, and systems in C and C++.',
   education: {
     school: '1337 Coding School',
     program: 'Software Engineering · 42 Network',
@@ -27,14 +27,16 @@ export const projects = [
     title: 'Ordex',
     category: 'Full-stack',
     featured: true,
-    description: 'A restaurant ordering and operations platform with digital menus, table sessions, and live updates from the kitchen.',
+    description: 'A team-built restaurant platform that connects diners’ orders with kitchen and cashier workflows.',
+    role: 'Primary contributor for menu and ordering. Collaborated on live order updates.',
     technologies: ['Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
     details: 'Ordex is a team project from the 42 curriculum. Diners can browse the menu and place orders, while restaurant staff use dedicated workspaces for kitchen, cashier, and inventory operations.',
     contributions: [
       'Developed REST APIs for menus, order submission, and table sessions.',
-      'Implemented live order-status updates using Server-Sent Events and integrated PIN verification for table access.',
-      'Built ordering interfaces with React, TypeScript, Zustand, and TanStack Query.',
+      'Built the ordering interface, including product customization and cart state, using React, TypeScript, Zustand, and TanStack Query.',
+      'Collaborated on live order-status updates with Server-Sent Events and integrated the menu assistant into the ordering interface.',
     ],
+    architecture: 'The React ordering interface calls a Spring Boot REST API. The backend persists order and session data in PostgreSQL and streams order-status changes to connected clients through Server-Sent Events.',
     repository: `${github}/ft_trancendence`,
   },
   {

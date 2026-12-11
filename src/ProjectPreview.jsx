@@ -1,6 +1,11 @@
 import React from 'react';
-import { Container, Monitor, Network, SquareTerminal } from 'lucide-react';
-import ordexImage from './assets/ordex-counter.webp';
+import { Container, Database, Monitor, Network, Radio, Server, SquareTerminal } from 'lucide-react';
+
+const ordexLayers = [
+  { name: 'React', detail: 'Menu & cart', icon: Monitor },
+  { name: 'Spring Boot', detail: 'Orders & sessions', icon: Server },
+  { name: 'PostgreSQL', detail: 'Order data', icon: Database },
+];
 
 const panels = {
   webserv: {
@@ -41,16 +46,26 @@ const panels = {
 export default function ProjectPreview({ project }) {
   if (project.id === 'ordex') {
     return (
-      <div className="relative isolate aspect-[1.48] overflow-hidden bg-night sm:aspect-[1.8] lg:aspect-auto">
-        <img
-          src={ordexImage}
-          alt=""
-          width="1200"
-          height="800"
-          loading="lazy"
-          className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transition-none"
-        />
-      </div>
+      <figure className="relative isolate flex min-w-0 flex-col justify-center overflow-hidden bg-night p-5 text-white sm:p-8 xl:p-9">
+        <div className="project-pattern absolute inset-0 -z-10 text-accent/9 [mask-image:linear-gradient(to_bottom_right,transparent,black)]" aria-hidden="true" />
+        <figcaption className="mb-5 flex items-center gap-2 font-mono text-xs tracking-[.105em] text-[#c1d1b8] uppercase">
+          <Network size={16} aria-hidden="true" />Order flow
+        </figcaption>
+        <ol className="grid gap-3 min-[37rem]:grid-cols-3">
+          {ordexLayers.map(({ name, detail, icon: Icon }) => (
+            <li key={name} className="flex items-center gap-3 rounded-lg border border-[#4c6041] bg-[#222e1e] p-3 min-[37rem]:block">
+              <Icon size={19} className="shrink-0 text-accent min-[37rem]:mb-3" aria-hidden="true" />
+              <div>
+                <strong className="block text-sm font-semibold">{name}</strong>
+                <span className="mt-1 block text-xs text-[#c0cdb8]">{detail}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-5 flex items-center gap-2 border-t border-[#45553e] pt-4 text-sm text-[#d6e3cb]">
+          <Radio size={17} className="shrink-0 text-accent" aria-hidden="true" />Live status updates via Server-Sent Events
+        </p>
+      </figure>
     );
   }
 
@@ -60,7 +75,7 @@ export default function ProjectPreview({ project }) {
   const { theme, label, icon: Icon, lines, nodes, map } = panel;
 
   return (
-    <div aria-hidden="true" className={`relative isolate flex min-h-44 flex-col justify-between gap-5 overflow-hidden px-5 py-4 sm:px-6 ${theme}`}>
+    <div aria-hidden="true" className={`relative isolate flex min-h-37 flex-col justify-between gap-3.5 overflow-hidden px-5 py-4 sm:px-6 ${theme}`}>
       <div className="project-pattern absolute inset-0 -z-10 opacity-9 [mask-image:linear-gradient(to_left,black,transparent)]" />
       <Icon className="absolute top-8 right-6 -z-10 rotate-[-12deg] opacity-10" size={124} strokeWidth={0.65} />
       <div className="flex items-center gap-2 font-mono text-xs tracking-wide">
