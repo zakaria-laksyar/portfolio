@@ -11,17 +11,19 @@
 @theme {
   --font-sans: 'DM Sans', Arial, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  --color-page: #10120f;
-  --color-panel: #171b15;
-  --color-edge: #30392b;
-  --color-copy: #f1f4eb;
-  --color-muted: #aeb8a8;
+  --color-page: #f6f7f2;
+  --color-panel: #ffffff;
+  --color-edge: #dce1d5;
+  --color-copy: #181d17;
+  --color-muted: #536052;
+  --color-forest: #3f582f;
   --color-accent: #d1f768;
+  --color-night: #151b13;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     @apply scroll-smooth bg-page text-copy antialiased motion-reduce:scroll-auto;
   }
 
@@ -30,44 +32,51 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-accent;
+    @apply outline-2 outline-offset-4 outline-forest;
   }
 
   ::selection {
-    @apply bg-accent text-page;
+    @apply bg-accent text-copy;
   }
 }
 
 @utility site-width {
-  width: min(100% - 2 * clamp(1.25rem, 5vw, 5rem), 76rem);
+  width: min(100% - 2 * clamp(1.15rem, 5vw, 5rem), 76rem);
   margin-inline: auto;
 }
 
+@utility hero-title {
+  font-size: clamp(3.75rem, 8vw, 7.25rem);
+  font-weight: 780;
+  line-height: .9;
+  letter-spacing: -.085em;
+}
+
 @utility section-title {
-  font-size: clamp(2.35rem, 5vw, 4.35rem);
-  line-height: 1;
+  font-size: clamp(2.4rem, 4.5vw, 4.15rem);
+  line-height: .98;
   font-weight: 760;
   letter-spacing: -.065em;
 }
 
 @utility eyebrow {
-  @apply font-mono text-xs font-medium tracking-[.12em] uppercase;
+  @apply font-mono text-[.8125rem] font-medium tracking-[.11em] uppercase;
 }
 
 @utility action {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-transparent px-4 py-2 text-sm leading-tight font-bold transition-colors motion-reduce:transition-none;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent px-4.5 py-2.5 text-sm leading-tight font-bold transition-colors motion-reduce:transition-none;
 }
 
 @utility primary-action {
-  @apply action bg-accent text-page hover:bg-[#e1ffa0];
+  @apply action bg-night text-white hover:bg-[#35432c];
 }
 
 @utility secondary-action {
-  @apply action border-edge bg-panel text-copy hover:border-muted hover:bg-white/8;
+  @apply action border-[#cbd4c4] bg-white/45 text-copy hover:border-[#859683] hover:bg-white;
 }
 
 @utility project-pattern {
   background-image: linear-gradient(to right, currentColor 1px, transparent 1px),
     linear-gradient(to bottom, currentColor 1px, transparent 1px);
-  background-size: 25px 25px;
+  background-size: 24px 24px;
 }
