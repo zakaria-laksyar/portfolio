@@ -35,6 +35,10 @@ The built-in ImageGen tool edited Zakaria’s public LinkedIn photo and created 
 
 > Use case: identity-preserve. Edit the supplied photograph into a realistic professional headshot for the same person. Input image 1 is the edit target and the sole identity reference. Preserve the person's exact face, age, natural skin tone, eye shape and gaze, nose, lips, facial proportions, slight smile, hairstyle, hairline, moustache, and small goatee. Do not reconstruct, beautify, reshape, age, or change any facial features. Replace the logo T-shirt with a clean charcoal blazer over a plain black open-collar shirt, no tie. Use soft balanced studio lighting that brings out both sides of the original face and a solid matte dark-charcoal backdrop with no visible gradient, patterns, or props. Straighten the crop to a clean square shoulders-up composition, with natural skin texture and breathing room around the top of the hair. Preserve the direct, approachable expression. No logos, retouching artifacts, text, watermark, or framing border.
 
+The portfolio displays the transparent ImageGen edit at `src/assets/zakaria-headshot-cutout.webp` on the page’s black background.
+
+> Use case: background-extraction. Input image 1 is the edit target. Remove only the dark charcoal backdrop from this exact professional headshot so the background is genuinely transparent with an alpha channel. Preserve the original person and every foreground detail exactly, including the face, hair shape and fine strands, hairline, expression, skin texture, lighting, facial hair, black shirt, charcoal jacket, shoulder edges, size, placement, and the existing square crop. Keep the original photograph's pixels in the opaque foreground. Do not redraw, retouch, relight, change, or reposition the person. The area outside the hair and shoulders must be fully transparent, with clean natural antialiased edges and no gray halo, painted background, border, or shadow.
+
 ### Ordex
 
 `src/assets/ordex-red.webp`

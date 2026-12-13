@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { CodeXml, GraduationCap, Layers3, Link2, Mail, MapPin, Radio, Server, Terminal, X } from 'lucide-react';
 import ProjectPreview from './ProjectPreview.jsx';
 import { profile, projects } from './portfolio.js';
-import headshot from './assets/zakaria-headshot.jpg';
+import headshot from './assets/zakaria-headshot-cutout.webp';
 import './styles.css';
 
 const fullName = `${profile.firstName} ${profile.lastName}`;
@@ -193,7 +193,7 @@ function App() {
                 <span className="inline-flex items-center gap-1.5"><MapPin size={15} aria-hidden="true" />{profile.location}</span>
               </div>
             </div>
-            <figure className="w-full max-w-[21rem] justify-self-center overflow-hidden rounded-2xl border border-accent/30 bg-paper md:max-w-[27rem] md:justify-self-end">
+            <figure className="w-full max-w-[21rem] justify-self-center overflow-hidden rounded-2xl bg-page md:max-w-[27rem] md:justify-self-end">
               <img
                 className="aspect-square w-full object-cover"
                 src={headshot}
