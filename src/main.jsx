@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { CodeXml, GraduationCap, Layers3, Link2, Mail, MapPin, Radio, Server, Terminal, X } from 'lucide-react';
 import ProjectPreview from './ProjectPreview.jsx';
 import { profile, projects } from './portfolio.js';
-import heroImage from './assets/violet-workstation.webp';
+import heroImage from './assets/workstation-red.webp';
 import './styles.css';
 
 const fullName = `${profile.firstName} ${profile.lastName}`;
@@ -77,7 +77,7 @@ function ProjectCard({ project, onSelect }) {
   const { featured, category, title, description, role, technologies, repository, id } = project;
 
   return (
-    <article className={`overflow-hidden rounded-2xl border border-edge bg-panel transition-colors hover:border-[#6c5c8c] motion-reduce:transition-none ${featured ? 'grid sm:col-span-2 lg:grid-cols-[.88fr_1.12fr]' : 'flex flex-col'}`}>
+    <article className={`overflow-hidden rounded-2xl border border-edge bg-panel transition-colors hover:border-accent/50 motion-reduce:transition-none ${featured ? 'grid sm:col-span-2 lg:grid-cols-[.88fr_1.12fr]' : 'flex flex-col'}`}>
       {!featured && <ProjectPreview project={project} />}
       <div className={`flex min-w-0 flex-1 flex-col items-start gap-3 ${featured ? 'p-5 sm:p-8 lg:justify-center' : 'p-5 sm:p-6'}`}>
         <p className="eyebrow text-accent">{featured ? 'Featured case study · ' : ''}{category}</p>
@@ -161,7 +161,7 @@ function App() {
   return (
     <>
       <a className="primary-action fixed top-2 left-3 z-30 -translate-y-32 focus:translate-y-0" href="#main">Skip to content</a>
-      <header className="sticky top-0 z-20 border-b border-edge bg-page/95 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-edge bg-page">
         <div className="site-width flex min-h-16 items-center justify-between gap-3 sm:grid sm:min-h-18 sm:grid-cols-[1fr_auto_1fr]">
           <Brand />
           <nav className="flex items-center gap-2 text-sm font-semibold text-muted sm:gap-6" aria-label="Main navigation">
@@ -176,11 +176,11 @@ function App() {
       </header>
 
       <main id="main" tabIndex={-1} className="scroll-mt-20 focus:outline-none">
-        <div className="border-b border-edge bg-paper">
+        <div className="border-b border-edge bg-page">
           <section className="site-width grid items-center gap-8 py-9 sm:py-12 md:grid-cols-[1.02fr_.98fr] lg:gap-11 lg:py-15" aria-labelledby="hero-heading">
             <div>
               <p className="eyebrow text-accent">{profile.role} · 1337</p>
-              <h1 id="hero-heading" className="hero-title mt-4">{profile.firstName}<br /><span className="text-[#e1d4ff]">{profile.lastName}</span></h1>
+              <h1 id="hero-heading" className="hero-title mt-4">{profile.firstName}<br /><span className="text-accent">{profile.lastName}</span></h1>
               <p className="mt-5 max-w-[43ch] text-base leading-[1.65] text-muted lg:text-lg">{profile.introduction}</p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <a className="primary-action" href="#work">Explore projects</a>
@@ -193,7 +193,7 @@ function App() {
                 <span className="inline-flex items-center gap-1.5"><MapPin size={15} aria-hidden="true" />{profile.location}</span>
               </div>
             </div>
-            <figure className="relative overflow-hidden rounded-2xl border border-[#483b63] bg-[#272038]">
+            <figure className="relative overflow-hidden rounded-2xl border border-accent/30 bg-paper">
               <img
                 className="aspect-[1.34] w-full object-contain object-bottom"
                 src={heroImage}
@@ -214,7 +214,7 @@ function App() {
                 <li key={name} className={`rounded-xl border p-5 sm:p-6 ${highlight ? 'border-accent bg-accent text-ink' : 'border-edge bg-panel text-copy'}`}>
                   <Icon size={23} className={highlight ? 'text-ink' : 'text-accent'} aria-hidden="true" />
                   <h3 className="mt-4 text-lg font-bold leading-tight">{name}</h3>
-                  <p className={`mt-2 leading-relaxed ${highlight ? 'text-[#372653]' : 'text-muted'}`}>{description}</p>
+                  <p className={`mt-2 leading-relaxed ${highlight ? 'text-ink' : 'text-muted'}`}>{description}</p>
                 </li>
               ))}
             </ul>
@@ -275,7 +275,7 @@ function App() {
         </section>
 
         <section className="site-width scroll-mt-20 py-10 sm:scroll-mt-22 sm:py-14" id="contact" aria-labelledby="contact-title">
-          <div className="rounded-2xl border border-[#4b3d66] bg-[#252035] p-5 text-center sm:p-10">
+          <div className="rounded-2xl border border-accent/40 bg-panel p-5 text-center sm:p-10">
             <h2 id="contact-title" className="section-title">Let’s connect</h2>
             <p className="mx-auto mt-3 max-w-[42ch] leading-relaxed text-muted">Based in Morocco and open to remote work or relocation.</p>
             <div className="mt-5 flex max-w-full flex-wrap items-center justify-center gap-2.5">

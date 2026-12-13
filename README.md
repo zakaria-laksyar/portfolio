@@ -27,22 +27,40 @@ GitHub Actions builds and publishes the site to [GitHub Pages](https://zakaria-l
 
 The layout draws on [Orbiq Studio’s landing-page concept](https://dribbble.com/shots/27146268-Marketing-Agency-Website-Landing-Page).
 
-The built-in image generator created the workstation artwork and the two project illustrations. The project visuals depict the context of each project.
+The built-in ImageGen tool created the workstation artwork and five illustrative project covers.
 
-### Violet developer workstation
+### Workstation
 
-`src/assets/violet-workstation.webp`
+`src/assets/workstation-red.webp`
 
-> Use case: edit-recolor. Edit the supplied transparent developer workstation hero cutout. Preserve the over-the-shoulder composition, indistinct identity, pose, camera angle, monitors, keyboard, desk, and genuine transparent background. Change the green rim lighting, screen graphics, and tinted reflections to controlled ultraviolet, cool violet, and soft lilac. Make the overshirt deep charcoal with subtle violet edge lighting. Retain realistic skin and shadows, with a polished cinematic charcoal-and-violet finish. Keep all subject edges inside a landscape 4:3 frame. No logos, new text, or added objects.
+> Use case: lighting-weather. Edit the supplied transparent developer workstation cutout for a black and red portfolio. Replace every violet and blue light, code glow, and reflection with vivid signal red. Render the person and workstation in neutral black and charcoal, with naturally neutral monochrome skin shading. Preserve the pose, desk, screens, three-quarter rear angle, and genuine alpha outside the silhouette. Landscape 4:3. No logos, new text, or other objects.
 
-### Ordex restaurant operations
+### Ordex
 
-`src/assets/ordex-kitchen.webp`
+`src/assets/ordex-red.webp`
 
-> Use case: photorealistic-natural. Wide editorial hero image for a restaurant-ordering software case study. A modern restaurant kitchen pass after dark, seen at counter level. At center-right, a plated dish and a compact upright order display with an abstract, unreadable interface, under a warm pendant and subtle cool violet reflections. Stainless steel and charcoal surfaces, realistic fine textures, depth of field, sleek and atmospheric. Plenty of deep shadow toward the lower left for a small overlay. 3:2 landscape. No people, readable text, logos, watermarks, or branding.
+> Use case: lighting-weather. Regrade the supplied photograph of a restaurant kitchen pass into a black-and-red editorial project cover. Keep the plating, counter, lamp, and abstract order display in their positions. Change the purple and amber highlights to crimson and neutral white, with charcoal steel and naturally neutral grays for the rest; only red carries saturation. Wide landscape, high contrast, black shadows, and clear food and tablet silhouette. No new words, branding, people, or added objects.
 
-### cub3D maze concept
+### Webserv
 
-`src/assets/cub3d-maze.webp`
+`src/assets/webserv-cover.webp`
 
-> Use case: stylized-concept. Wide landscape key art for a student project about a simple C raycasting maze renderer. An original first-person corridor in a minimalist stone maze, authentic early 1990s low-resolution rendering style with dithered coarse textures, flat stone and a strongly centered vanishing point. Cool charcoal walls, a restrained violet ambient glow and small warm light at an offset doorway. Clean geometrical view, original maze scene. 3:2. No HUD, guns, characters, recognizable game textures, text, logos, or watermark.
+> Use case: photorealistic-natural. Editorial cover photo for an educational HTTP web-server project. A shallow three-quarter view into a dark server rack with angular black network equipment, two sweeping vivid red Ethernet patch leads in the center, and a neat line of tiny red activity LEDs. Charcoal metal, neutral silver highlights and black shadows; red is the only saturated color. Sharp industrial details, premium technology editorial photography, balanced landscape 3:2 composition safe for a wider crop. No visible people, logos, text, or watermark.
+
+### Minishell
+
+`src/assets/minishell-cover.webp`
+
+> Use case: photorealistic-natural. Editorial cover photo for a C command-shell project. A matte black open laptop showing a restrained terminal window with abstract short neutral gray and red monospace-like rows, a few red backlit keys, photographed close at a low diagonal from the front left. Black studio setting with defined graphite surfaces and neutral reflections; red is the only saturated color. Strong composition, horizontal 3:2 safe for wide crop. No readable branding, people, or watermark.
+
+### Inception
+
+`src/assets/inception-cover.webp`
+
+> Use case: product-mockup. Industrial concept photograph for a Docker Compose portfolio project. Three thin modular black server enclosures neatly stacked on a black studio table, with crisp machined charcoal surfaces and a slim red status strip on each unit. Shot from a centered three-quarter angle, balanced and tactile, with neutral gray highlights against solid black, red as the only saturated tone. Landscape 3:2, crop-safe centered subject. No words, brands, stamps, or watermark.
+
+### cub3D
+
+`src/assets/cub3d-red.webp`
+
+> Use case: lighting-weather. Recolor the supplied original low-resolution raycast-inspired maze illustration for a black-and-red software portfolio. Preserve corridor geometry, original textures, center vanishing point, low-resolution dither, and right-side opening. Use black and neutral charcoal for the stone and bright blood-red light at the doorway, with restrained deep red reflections on the ground. Remove purple and amber hues. Wide landscape. No added game assets, text, logos, people, or HUD.
