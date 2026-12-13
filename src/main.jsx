@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { CodeXml, GraduationCap, Layers3, Link2, Mail, MapPin, Radio, Server, Terminal, X } from 'lucide-react';
 import ProjectPreview from './ProjectPreview.jsx';
 import { profile, projects } from './portfolio.js';
-import heroImage from './assets/workstation-red.webp';
+import headshot from './assets/zakaria-headshot.jpg';
 import './styles.css';
 
 const fullName = `${profile.firstName} ${profile.lastName}`;
@@ -193,13 +193,13 @@ function App() {
                 <span className="inline-flex items-center gap-1.5"><MapPin size={15} aria-hidden="true" />{profile.location}</span>
               </div>
             </div>
-            <figure className="relative overflow-hidden rounded-2xl border border-accent/30 bg-paper">
+            <figure className="w-full max-w-[21rem] justify-self-center overflow-hidden rounded-2xl border border-accent/30 bg-paper md:max-w-[27rem] md:justify-self-end">
               <img
-                className="aspect-[1.34] w-full object-contain object-bottom"
-                src={heroImage}
-                alt=""
-                width="1260"
-                height="945"
+                className="aspect-square w-full object-cover"
+                src={headshot}
+                alt={`Professional portrait of ${fullName}`}
+                width="1024"
+                height="1024"
                 fetchPriority="high"
               />
             </figure>

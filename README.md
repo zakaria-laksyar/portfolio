@@ -27,13 +27,13 @@ GitHub Actions builds and publishes the site to [GitHub Pages](https://zakaria-l
 
 The layout draws on [Orbiq Studio’s landing-page concept](https://dribbble.com/shots/27146268-Marketing-Agency-Website-Landing-Page).
 
-The built-in ImageGen tool created the workstation artwork and five illustrative project covers.
+The built-in ImageGen tool edited Zakaria’s public LinkedIn photo and created five illustrative project covers.
 
-### Workstation
+### Headshot
 
-`src/assets/workstation-red.webp`
+`src/assets/zakaria-headshot.jpg`
 
-> Use case: lighting-weather. Edit the supplied transparent developer workstation cutout for a black and red portfolio. Replace every violet and blue light, code glow, and reflection with vivid signal red. Render the person and workstation in neutral black and charcoal, with naturally neutral monochrome skin shading. Preserve the pose, desk, screens, three-quarter rear angle, and genuine alpha outside the silhouette. Landscape 4:3. No logos, new text, or other objects.
+> Use case: identity-preserve. Edit the supplied photograph into a realistic professional headshot for the same person. Input image 1 is the edit target and the sole identity reference. Preserve the person's exact face, age, natural skin tone, eye shape and gaze, nose, lips, facial proportions, slight smile, hairstyle, hairline, moustache, and small goatee. Do not reconstruct, beautify, reshape, age, or change any facial features. Replace the logo T-shirt with a clean charcoal blazer over a plain black open-collar shirt, no tie. Use soft balanced studio lighting that brings out both sides of the original face and a solid matte dark-charcoal backdrop with no visible gradient, patterns, or props. Straighten the crop to a clean square shoulders-up composition, with natural skin texture and breathing room around the top of the hair. Preserve the direct, approachable expression. No logos, retouching artifacts, text, watermark, or framing border.
 
 ### Ordex
 
