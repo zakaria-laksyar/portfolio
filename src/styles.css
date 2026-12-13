@@ -11,14 +11,14 @@
 @theme {
   --font-sans: 'DM Sans', Arial, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  --color-page: #0c0e0c;
-  --color-panel: #1a1e19;
-  --color-paper: #121612;
-  --color-copy: #f3f5ef;
-  --color-muted: #b3bcb0;
-  --color-edge: #303830;
-  --color-accent: #c7fa58;
-  --color-ink: #11170d;
+  --color-page: #101015;
+  --color-panel: #1c1c24;
+  --color-paper: #15151d;
+  --color-copy: #f6f4fa;
+  --color-muted: #bcb8ca;
+  --color-edge: #343342;
+  --color-accent: #c5adff;
+  --color-ink: #1b122b;
 }
 
 @layer base {
@@ -68,15 +68,9 @@
 }
 
 @utility primary-action {
-  @apply action bg-accent text-ink hover:bg-[#dcff8e];
+  @apply action bg-accent text-ink hover:bg-[#dacaff];
 }
 
 @utility secondary-action {
-  @apply action border-edge bg-panel text-copy hover:border-[#5d6c57] hover:bg-[#242d21];
-}
-
-@utility technical-grid {
-  background-image: linear-gradient(to right, currentColor 1px, transparent 1px),
-    linear-gradient(to bottom, currentColor 1px, transparent 1px);
-  background-size: 44px 44px;
+  @apply action border-edge bg-panel text-copy hover:border-[#706488] hover:bg-[#2a2536];
 }

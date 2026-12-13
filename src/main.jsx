@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { CodeXml, GraduationCap, Layers3, Mail, MapPin, Radio, Server, Terminal, X } from 'lucide-react';
+import { CodeXml, GraduationCap, Layers3, Link2, Mail, MapPin, Radio, Server, Terminal, X } from 'lucide-react';
 import ProjectPreview from './ProjectPreview.jsx';
 import { profile, projects } from './portfolio.js';
-import heroImage from './assets/developer-workstation.webp';
+import heroImage from './assets/violet-workstation.webp';
 import './styles.css';
 
 const fullName = `${profile.firstName} ${profile.lastName}`;
@@ -44,18 +44,48 @@ function Tags({ technologies }) {
   );
 }
 
+function ShareProject({ id }) {
+  const [status, setStatus] = useState('');
+  const url = new URL(window.location.pathname, window.location.origin);
+  url.searchParams.set('project', id);
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setStatus('copied');
+    } catch {
+      setStatus('fallback');
+    }
+  }
+
+  return (
+    <div className="min-w-0">
+      <button type="button" className="secondary-action cursor-pointer" onClick={copyLink}>
+        <Link2 size={17} aria-hidden="true" />Copy project link
+      </button>
+      <p className={status ? 'mt-2 text-sm text-muted' : 'sr-only'} role="status">
+        {status === 'fallback' ? 'Select the link below to copy it.' : status === 'copied' ? 'Link copied.' : ''}
+      </p>
+      {status === 'fallback' && (
+        <input className="mt-2 w-full rounded-lg border border-edge bg-paper p-2 text-sm" readOnly value={url.href} aria-label="Shareable project link" onFocus={(event) => event.currentTarget.select()} />
+      )}
+    </div>
+  );
+}
+
 function ProjectCard({ project, onSelect }) {
   const { featured, category, title, description, role, technologies, repository, id } = project;
 
   return (
-    <article className={`grid overflow-hidden rounded-xl border border-edge bg-panel transition-colors hover:border-[#51644a] motion-reduce:transition-none ${featured ? 'sm:col-span-2 lg:grid-cols-[1fr_1fr]' : 'xl:grid-cols-[1.1fr_.9fr]'}`}>
-      <div className={`flex min-w-0 flex-col items-start gap-3 ${featured ? 'p-5 sm:p-8' : 'p-5'}`}>
+    <article className={`overflow-hidden rounded-2xl border border-edge bg-panel transition-colors hover:border-[#6c5c8c] motion-reduce:transition-none ${featured ? 'grid sm:col-span-2 lg:grid-cols-[.88fr_1.12fr]' : 'flex flex-col'}`}>
+      {!featured && <ProjectPreview project={project} />}
+      <div className={`flex min-w-0 flex-1 flex-col items-start gap-3 ${featured ? 'p-5 sm:p-8 lg:justify-center' : 'p-5 sm:p-6'}`}>
         <p className="eyebrow text-accent">{featured ? 'Featured case study · ' : ''}{category}</p>
         <h3 className={`font-bold leading-none tracking-tight ${featured ? 'text-4xl sm:text-5xl' : 'text-[1.65rem]'}`}>{title}</h3>
         <p className="max-w-[54ch] leading-relaxed text-muted">{description}</p>
         {role && <p className="max-w-[50ch] border-l-2 border-accent/55 pl-3 text-sm leading-relaxed font-semibold text-copy">{role}</p>}
         <Tags technologies={technologies} />
-        <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-1.5">
+        <div className={`flex flex-wrap items-center gap-1.5 pt-1.5 ${featured ? 'mt-1' : 'mt-auto'}`}>
           <a
             className={featured ? 'primary-action' : 'secondary-action'}
             href={projectUrl(id)}
@@ -70,9 +100,7 @@ function ProjectCard({ project, onSelect }) {
           </a>
         </div>
       </div>
-      <div className={`min-w-0 ${featured ? 'p-3 pt-0 lg:pt-3' : 'p-3 pt-0 xl:pt-3'}`}>
-        <ProjectPreview project={project} />
-      </div>
+      {featured && <ProjectPreview project={project} />}
     </article>
   );
 }
@@ -136,9 +164,9 @@ function App() {
       <header className="sticky top-0 z-20 border-b border-edge bg-page/95 backdrop-blur-md">
         <div className="site-width flex min-h-16 items-center justify-between gap-3 sm:grid sm:min-h-18 sm:grid-cols-[1fr_auto_1fr]">
           <Brand />
-          <nav className="flex items-center gap-2.5 text-sm font-semibold text-muted sm:gap-6" aria-label="Main navigation">
+          <nav className="flex items-center gap-2 text-sm font-semibold text-muted sm:gap-6" aria-label="Main navigation">
             <a className="py-3 hover:text-accent" href="#work">Projects</a>
-            <a className="hidden py-3 hover:text-accent min-[32rem]:inline-flex" href="#skills">Skills</a>
+            <a className="py-3 hover:text-accent" href="#skills">Skills</a>
             <a className="py-3 hover:text-accent" href="#about">About</a>
           </nav>
           <a className="primary-action justify-self-end px-3.5 sm:px-4.5" href="#contact">
@@ -148,12 +176,11 @@ function App() {
       </header>
 
       <main id="main" tabIndex={-1} className="scroll-mt-20 focus:outline-none">
-        <div className="relative isolate overflow-hidden border-b border-[#35472e] bg-[radial-gradient(ellipse_at_75%_112%,#405c20_0%,#1b2814_30%,transparent_66%)]">
-          <div className="technical-grid absolute inset-0 -z-10 text-white/7 [mask-image:linear-gradient(black,black,transparent)]" aria-hidden="true" />
-          <section className="site-width grid items-center gap-7 pt-10 sm:pt-13 md:grid-cols-[1.02fr_.98fr] lg:gap-8 lg:pt-16" aria-labelledby="hero-heading">
-            <div className="z-10 pb-2 md:pb-13 lg:pb-17">
+        <div className="border-b border-edge bg-paper">
+          <section className="site-width grid items-center gap-8 py-9 sm:py-12 md:grid-cols-[1.02fr_.98fr] lg:gap-11 lg:py-15" aria-labelledby="hero-heading">
+            <div>
               <p className="eyebrow text-accent">{profile.role} · 1337</p>
-              <h1 id="hero-heading" className="hero-title mt-4">{profile.firstName}<br />{profile.lastName}</h1>
+              <h1 id="hero-heading" className="hero-title mt-4">{profile.firstName}<br /><span className="text-[#e1d4ff]">{profile.lastName}</span></h1>
               <p className="mt-5 max-w-[43ch] text-base leading-[1.65] text-muted lg:text-lg">{profile.introduction}</p>
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <a className="primary-action" href="#work">Explore projects</a>
@@ -166,9 +193,9 @@ function App() {
                 <span className="inline-flex items-center gap-1.5"><MapPin size={15} aria-hidden="true" />{profile.location}</span>
               </div>
             </div>
-            <figure className="relative self-end">
+            <figure className="relative overflow-hidden rounded-2xl border border-[#483b63] bg-[#272038]">
               <img
-                className="relative aspect-[1.34] w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_86%,transparent)]"
+                className="aspect-[1.34] w-full object-contain object-bottom"
                 src={heroImage}
                 alt=""
                 width="1260"
@@ -179,7 +206,7 @@ function App() {
           </section>
         </div>
 
-        <section className="scroll-mt-20 bg-[linear-gradient(to_bottom,#191e18,transparent)] py-9 sm:scroll-mt-22 sm:py-12" id="skills" aria-labelledby="skills-title">
+        <section className="scroll-mt-20 py-9 sm:scroll-mt-22 sm:py-12" id="skills" aria-labelledby="skills-title">
           <div className="site-width">
             <h2 id="skills-title" className="mb-6 text-center text-3xl font-bold tracking-tight sm:mb-7 sm:text-4xl">What I build</h2>
             <ul className="grid gap-3.5 sm:grid-cols-3">
@@ -187,7 +214,7 @@ function App() {
                 <li key={name} className={`rounded-xl border p-5 sm:p-6 ${highlight ? 'border-accent bg-accent text-ink' : 'border-edge bg-panel text-copy'}`}>
                   <Icon size={23} className={highlight ? 'text-ink' : 'text-accent'} aria-hidden="true" />
                   <h3 className="mt-4 text-lg font-bold leading-tight">{name}</h3>
-                  <p className={`mt-2 leading-relaxed ${highlight ? 'text-[#344423]' : 'text-muted'}`}>{description}</p>
+                  <p className={`mt-2 leading-relaxed ${highlight ? 'text-[#372653]' : 'text-muted'}`}>{description}</p>
                 </li>
               ))}
             </ul>
@@ -204,7 +231,7 @@ function App() {
                   type="button"
                   aria-pressed={filter === option}
                   onClick={() => setFilter(option)}
-                  className="min-h-9 cursor-pointer rounded-full px-2.5 text-sm font-semibold text-muted transition-colors hover:bg-panel hover:text-copy aria-pressed:bg-accent aria-pressed:text-ink aria-pressed:hover:bg-accent motion-reduce:transition-none sm:px-3"
+                  className="min-h-11 cursor-pointer rounded-full px-2.5 text-sm font-semibold text-muted transition-colors hover:bg-panel hover:text-copy aria-pressed:bg-accent aria-pressed:text-ink aria-pressed:hover:bg-accent motion-reduce:transition-none sm:px-3"
                 >
                   {option}
                 </button>
@@ -248,8 +275,7 @@ function App() {
         </section>
 
         <section className="site-width scroll-mt-20 py-10 sm:scroll-mt-22 sm:py-14" id="contact" aria-labelledby="contact-title">
-          <div className="relative isolate overflow-hidden rounded-2xl border border-[#44563c] bg-[radial-gradient(ellipse_at_50%_120%,#354728,transparent_72%)] bg-panel p-5 text-center sm:p-10">
-            <div className="technical-grid absolute inset-0 -z-10 text-accent/10 [mask-image:radial-gradient(ellipse_at_bottom,black,transparent_74%)]" aria-hidden="true" />
+          <div className="rounded-2xl border border-[#4b3d66] bg-[#252035] p-5 text-center sm:p-10">
             <h2 id="contact-title" className="section-title">Let’s connect</h2>
             <p className="mx-auto mt-3 max-w-[42ch] leading-relaxed text-muted">Based in Morocco and open to remote work or relocation.</p>
             <div className="mt-5 flex max-w-full flex-wrap items-center justify-center gap-2.5">
@@ -309,7 +335,10 @@ function App() {
                 </div>
               )}
               <Tags technologies={selectedProject.technologies} />
-              <a className="primary-action mt-6" href={selectedProject.repository}><CodeXml size={18} aria-hidden="true" />View on GitHub</a>
+              <div className="mt-6 flex flex-wrap items-start gap-2.5">
+                <a className="primary-action" href={selectedProject.repository}><CodeXml size={18} aria-hidden="true" />View on GitHub</a>
+                <ShareProject key={selectedProject.id} id={selectedProject.id} />
+              </div>
             </>
           )}
         </div>
